@@ -19,7 +19,8 @@ The movement values are in `resources/player/pilot_movement.tres`.
 ## Multiplayer
 
 The server simulates the game at 128 ticks per second and has authority. The start menu can host or
-join a game. The host must open UDP port 7777 for players on the internet.
+join a game. The host must open UDP port 7777 for players on the internet. The game uses IPv4 only: join
+with an IPv4 address or a host name.
 
 | Option (after `--`) | Action |
 |---|---|

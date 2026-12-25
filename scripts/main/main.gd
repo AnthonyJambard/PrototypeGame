@@ -57,6 +57,9 @@ func serve(port := NetworkSession.DEFAULT_PORT) -> void:
 
 
 func _apply_options(options: LaunchOptions) -> void:
+	if not options.error.is_empty():
+		_reject_options(options)
+		return
 	match options.mode:
 		LaunchOptions.Mode.SERVER:
 			serve(options.port)
@@ -64,6 +67,15 @@ func _apply_options(options: LaunchOptions) -> void:
 			host(options.port)
 		LaunchOptions.Mode.JOIN:
 			join(options.address, options.port)
+
+
+## A dedicated server has no menu, so it stops with an error.
+func _reject_options(options: LaunchOptions) -> void:
+	if options.mode == LaunchOptions.Mode.SERVER:
+		push_error(options.error)
+		get_tree().quit(1)
+	else:
+		menu.show_message(options.error)
 
 
 func _on_session_opened() -> void:

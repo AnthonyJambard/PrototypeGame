@@ -12,6 +12,8 @@ signal player_left(peer_id: int)
 
 const DEFAULT_PORT := 7777
 const CONNECT_TIMEOUT := 8.0
+## All IPv4 addresses of this computer. The default of the engine also opens IPv6.
+const BIND_ADDRESS := "0.0.0.0"
 
 @export var max_players := 16
 
@@ -30,6 +32,7 @@ func _ready() -> void:
 ## A dedicated server has no player of its own.
 func host(port := DEFAULT_PORT, is_dedicated := false) -> Error:
 	var peer := ENetMultiplayerPeer.new()
+	peer.set_bind_ip(BIND_ADDRESS)
 	var error := peer.create_server(port, max_players if is_dedicated else max_players - 1)
 	if error != OK:
 		return error
@@ -40,8 +43,12 @@ func host(port := DEFAULT_PORT, is_dedicated := false) -> Error:
 
 ## The result is OK when the attempt starts. Then wait for `opened` or `closed`.
 func join(address: String, port := DEFAULT_PORT) -> Error:
+	# The engine can select an IPv6 address for a host name, so find the IPv4 address here.
+	var ip := IP.resolve_hostname(address, IP.TYPE_IPV4)
+	if ip.is_empty():
+		return ERR_CANT_RESOLVE
 	var peer := ENetMultiplayerPeer.new()
-	var error := peer.create_client(address, port)
+	var error := peer.create_client(ip, port)
 	if error != OK:
 		return error
 	multiplayer.multiplayer_peer = peer
