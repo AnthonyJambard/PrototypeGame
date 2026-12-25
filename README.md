@@ -42,9 +42,14 @@ Example: `godot --headless --path . -- --server --port=7777`
 - A new bus in `default_bus_layout.tres` gets a volume slider automatically. Put sounds on `Music` or `Effects`.
 - For a new video option, write a `ChoiceSetting` and add it in `VideoSettings`.
 
-## FSR upscaling
+## Upscaling
 
-On Vulkan, the game uses AMD FSR 2.2 in the Quality mode. On Metal and OpenGL, FSR is off.
+The default mode is Quality. The renderer selects the upscaler:
+
+- Vulkan: AMD FSR 2.2.
+- Metal (Apple Silicon Macs): Apple MetalFX, temporal type.
+- OpenGL: none.
+
 The autoload `Upscaling` (`scripts/video/fsr_upscaling.gd`) controls it:
 
 ```gdscript

@@ -87,9 +87,27 @@ func test_fsr_mode_and_taa() -> void:
 	for mode: String in FsrUpscaling.Quality:
 		assert(fsr.choices.has(StringName(mode)), "The menu must have the mode %s" % mode)
 	assert(not anti_aliasing.is_choice_available(&"taa"), "TAA must be off while FSR is on")
+	assert(anti_aliasing.is_choice_available(&"msaa_4x"), "FSR must not block MSAA")
 	fsr.select(&"OFF")
 	assert(upscaling.quality == FsrUpscaling.Quality.OFF, "The mode must reach the FSR module")
 	assert(anti_aliasing.is_choice_available(&"taa"), "TAA must be possible without FSR")
+	upscaling.free()
+
+
+func test_metalfx_row_and_anti_aliasing() -> void:
+	var support := MetalFxSupport.new(true, 0.5)
+	var upscaling := FsrUpscaling.new("metal", "forward_plus", support)
+	var video := VideoSettings.new(get_viewport(), upscaling)
+	var row := video.get_setting("fsr")
+	var anti_aliasing := video.get_setting("anti_aliasing")
+	assert(row.is_available() and row.label == "MetalFX Upscaling", "The row must name MetalFX")
+	assert(row.is_choice_available(&"PERFORMANCE"), "The device supports this mode")
+	assert(not row.is_choice_available(&"ULTRA_PERFORMANCE"), "The device limit must apply")
+	for choice: StringName in [&"taa", &"msaa_4x"]:
+		assert(not anti_aliasing.is_choice_available(choice), "MetalFX must block %s" % choice)
+	row.select(&"OFF")
+	for choice: StringName in [&"taa", &"msaa_4x"]:
+		assert(anti_aliasing.is_choice_available(choice), "%s must be possible again" % choice)
 	upscaling.free()
 
 

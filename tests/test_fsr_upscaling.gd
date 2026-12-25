@@ -1,5 +1,5 @@
 extends Node
-## Checks that FSR changes the viewport on Vulkan only, and that each mode can be set.
+## Checks the upscaler of each renderer, and that each mode can be set.
 
 const ORIGINAL_SCALE := 0.9
 
@@ -37,6 +37,7 @@ func test_off_restores_the_viewport() -> void:
 func test_other_drivers_do_not_change_the_viewport() -> void:
 	var renderers: Array[PackedStringArray] = [
 		["metal", "forward_plus"],
+		["metal", "mobile"],
 		["d3d12", "forward_plus"],
 		["opengl3", "gl_compatibility"],
 		["vulkan", "mobile"],
@@ -47,6 +48,26 @@ func test_other_drivers_do_not_change_the_viewport() -> void:
 		upscaling.quality = FsrUpscaling.Quality.PERFORMANCE
 		_assert_viewport_is_original(str(renderer))
 		upscaling.free()
+
+
+func test_metal_uses_metalfx() -> void:
+	var upscaling := _add_metalfx(1.0 / 3.0)
+	assert(upscaling.method == FsrUpscaling.Method.METALFX, "Metal must use MetalFX")
+	for quality: FsrUpscaling.Quality in FsrUpscaling.RENDER_SCALES:
+		upscaling.quality = quality
+		assert(upscaling.is_quality_available(quality), "The device supports each mode")
+		_assert_scale(Viewport.SCALING_3D_MODE_METALFX_TEMPORAL, FsrUpscaling.RENDER_SCALES[quality])
+	upscaling.quality = FsrUpscaling.Quality.OFF
+	_assert_viewport_is_original("MetalFX off")
+
+
+func test_metalfx_obeys_the_smallest_scale_of_the_device() -> void:
+	var upscaling := _add_metalfx(0.5)
+	assert(upscaling.is_quality_available(FsrUpscaling.Quality.PERFORMANCE), "0.5 is permitted")
+	assert(not upscaling.is_quality_available(FsrUpscaling.Quality.ULTRA_PERFORMANCE),
+			"A scale below the limit must not be available")
+	upscaling.quality = FsrUpscaling.Quality.ULTRA_PERFORMANCE
+	_assert_scale(Viewport.SCALING_3D_MODE_METALFX_TEMPORAL, 0.5)
 
 
 func test_quality_set_before_the_tree_is_applied_later() -> void:
@@ -77,8 +98,19 @@ func _add_upscaling(driver: String, rendering_method: String) -> FsrUpscaling:
 	return upscaling
 
 
+func _add_metalfx(min_scale: float) -> FsrUpscaling:
+	var support := MetalFxSupport.new(true, min_scale)
+	var upscaling := FsrUpscaling.new("metal", "forward_plus", support)
+	_viewport.add_child(upscaling)
+	return upscaling
+
+
 func _assert_fsr_scale(expected: float) -> void:
-	assert(_viewport.scaling_3d_mode == Viewport.SCALING_3D_MODE_FSR2, "FSR 2 must be on")
+	_assert_scale(Viewport.SCALING_3D_MODE_FSR2, expected)
+
+
+func _assert_scale(mode: Viewport.Scaling3DMode, expected: float) -> void:
+	assert(_viewport.scaling_3d_mode == mode, "The scaling mode must be %d" % mode)
 	assert(is_equal_approx(_viewport.scaling_3d_scale, expected),
 			"The render scale must be %f" % expected)
 

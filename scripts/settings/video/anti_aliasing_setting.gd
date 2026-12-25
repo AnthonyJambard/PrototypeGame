@@ -31,10 +31,14 @@ func _init(viewport: Viewport, upscaling: FsrUpscaling) -> void:
 	choices[&"msaa_8x"] = "MSAA 8x"
 
 
-## FSR 2 has its own temporal method, and the engine ignores TAA while FSR 2 is on.
+## The upscalers have their own temporal method, and the engine ignores TAA while one is on.
+## The engine also ignores MSAA while MetalFX is on.
 func is_choice_available(choice: StringName) -> bool:
-	var is_fsr_on := _upscaling.is_available() and _upscaling.quality != FsrUpscaling.Quality.OFF
-	return choice != &"taa" or not is_fsr_on
+	if not _upscaling.is_active():
+		return true
+	if MSAA_LEVELS.has(choice):
+		return _upscaling.method != FsrUpscaling.Method.METALFX
+	return choice != &"taa"
 
 
 func _apply() -> void:
