@@ -20,7 +20,7 @@ func _ready() -> void:
 
 ## Call it only on the server.
 func spawn_pilot(peer_id: int) -> Pilot:
-	var spawn_point := get_tree().get_first_node_in_group(SPAWN_GROUP) as Node3D
+	var spawn_point := _find_spawn_point()
 	if spawn_point == null:
 		push_error("The map has no node in the group '%s'" % SPAWN_GROUP)
 		return null
@@ -28,8 +28,13 @@ func spawn_pilot(peer_id: int) -> Pilot:
 	while _slots.values().has(slot):
 		slot += 1
 	_slots[peer_id] = slot
-	var place := spawn_point.global_transform.translated_local(_slot_offset(slot))
-	return spawn({"peer_id": peer_id, "place": place}) as Pilot
+	return spawn({"peer_id": peer_id, "place": _get_place(spawn_point, slot)}) as Pilot
+
+
+## Call it only on the server. The clients get the new position as a correction.
+func return_to_spawn(pilot: Pilot) -> void:
+	var slot := _slots[PilotNetSync.of(pilot).peer_id]
+	pilot.teleport(_get_place(_find_spawn_point(), slot))
 
 
 ## Call it only on the server.
@@ -75,6 +80,14 @@ func _remove(pilot: Pilot) -> void:
 
 func _parent() -> Node:
 	return get_node(spawn_path)
+
+
+func _find_spawn_point() -> Node3D:
+	return get_tree().get_first_node_in_group(SPAWN_GROUP) as Node3D
+
+
+func _get_place(spawn_point: Node3D, slot: int) -> Transform3D:
+	return spawn_point.global_transform.translated_local(_slot_offset(slot))
 
 
 ## Puts the pilots in rows: center, right, left, and so on. The next rows are behind.
