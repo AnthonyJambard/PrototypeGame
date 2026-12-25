@@ -14,6 +14,16 @@ A proof of concept and learning experience for Godot game design
 To run on a wall, jump beside it at speed and hold W. Press Space to jump off.
 The movement values are in `resources/player/pilot_movement.tres`.
 
+## FSR upscaling
+
+On Vulkan, the game uses AMD FSR 2.2 in the Quality mode. On Metal and OpenGL, FSR is off.
+The autoload `Upscaling` (`scripts/video/fsr_upscaling.gd`) controls it:
+
+```gdscript
+if Upscaling.is_available():
+	Upscaling.quality = FsrUpscaling.Quality.BALANCED
+```
+
 ## Development
 
 - Open the project with Godot 4.8 (standard version).
