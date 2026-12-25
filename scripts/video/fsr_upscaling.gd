@@ -20,6 +20,14 @@ enum Quality {
 
 const DEFAULT_QUALITY := Quality.QUALITY
 
+const DRIVER_NAMES: Dictionary[String, String] = {
+	"metal": "Metal",
+	"d3d12": "Direct3D 12",
+	"opengl3": "OpenGL",
+	"opengl3_angle": "OpenGL",
+	"opengl3_es": "OpenGL",
+}
+
 ## Render scale of each axis. These are the FSR 2 values from AMD.
 const RENDER_SCALES: Dictionary[Quality, float] = {
 	Quality.NATIVE_AA: 1.0,
@@ -61,6 +69,15 @@ func _ready() -> void:
 
 func is_available() -> bool:
 	return _driver == "vulkan" and _rendering_method == "forward_plus"
+
+
+## Tells the player why FSR is not available. Empty if it is available.
+func get_unavailable_reason() -> String:
+	if is_available():
+		return ""
+	if _driver == "vulkan":
+		return "FSR needs the Forward+ renderer."
+	return "FSR needs Vulkan. The game uses %s." % DRIVER_NAMES.get(_driver, _driver)
 
 
 func _apply() -> void:

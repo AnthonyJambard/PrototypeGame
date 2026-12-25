@@ -38,6 +38,8 @@ Example: `godot --headless --path . -- --server --port=7777`
 ## Settings
 
 - The autoload `GameSettings` applies the settings and saves them in `user://settings.cfg`.
+- The ambient occlusion option sets `ssao_enabled` in the `WorldEnvironment` of each map. Set the strength and
+  radius in the map.
 - A new action in the input map gets a row on the keybinds page automatically.
 - A new bus in `default_bus_layout.tres` gets a volume slider automatically. Put sounds on `Music` or `Effects`.
 - For a new video option, write a `ChoiceSetting` and add it in `VideoSettings`.

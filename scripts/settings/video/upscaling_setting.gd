@@ -25,5 +25,9 @@ func is_available() -> bool:
 	return _upscaling.is_available()
 
 
+func get_unavailable_reason() -> String:
+	return _upscaling.get_unavailable_reason()
+
+
 func _apply() -> void:
 	_upscaling.quality = FsrUpscaling.Quality[String(value)]
