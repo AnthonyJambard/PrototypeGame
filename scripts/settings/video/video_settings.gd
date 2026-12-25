@@ -6,7 +6,7 @@ var settings: Array[ChoiceSetting] = []
 
 
 func _init(tree: SceneTree, viewport: Viewport, upscaling: FsrUpscaling) -> void:
-	add_setting(WindowModeSetting.new())
+	add_setting(WindowModeSetting.new(tree.root))
 	add_setting(VsyncSetting.new())
 	add_setting(FrameLimitSetting.new())
 	add_setting(UpscalingSetting.new(upscaling))
@@ -32,13 +32,15 @@ func get_id() -> String:
 
 func load_from(config: ConfigFile) -> void:
 	for setting in settings:
-		setting.select(StringName(str(config.get_value(get_id(), setting.id, setting.value))))
+		if config.has_section_key(get_id(), setting.id):
+			setting.restore(StringName(str(config.get_value(get_id(), setting.id))))
 
 
 func save_to(config: ConfigFile) -> void:
 	for setting in settings:
-		if not setting.is_default():
-			config.set_value(get_id(), setting.id, String(setting.value))
+		var value := setting.get_value_to_save()
+		if not value.is_empty():
+			config.set_value(get_id(), setting.id, String(value))
 
 
 func reset_to_defaults() -> void:
