@@ -56,6 +56,8 @@ func _receive_commands(data: PackedByteArray) -> void:
 	if not multiplayer.is_server() or multiplayer.get_remote_sender_id() != peer_id:
 		return
 	var commands_size := data.size() - COMMANDS_HEADER_SIZE
+	# The check below rejects a packet with a remainder.
+	@warning_ignore("integer_division")
 	var count := commands_size / PilotCodec.COMMAND_SIZE
 	if commands_size % PilotCodec.COMMAND_SIZE != 0 or count < 1 or count > MAX_COMMANDS_PER_PACKET:
 		return
@@ -78,5 +80,9 @@ func _receive_snapshot(data: PackedByteArray) -> void:
 
 func _create_driver() -> PilotDriver:
 	if multiplayer.is_server():
-		return null if pilot.is_local else ServerPilotDriver.new()
-	return PredictedPilotDriver.new() if pilot.is_local else RemotePilotDriver.new()
+		if pilot.is_local:
+			return null
+		return ServerPilotDriver.new()
+	if pilot.is_local:
+		return PredictedPilotDriver.new()
+	return RemotePilotDriver.new()

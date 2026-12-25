@@ -80,6 +80,7 @@ func _parent() -> Node:
 ## Puts the pilots in rows: center, right, left, and so on. The next rows are behind.
 func _slot_offset(slot: int) -> Vector3:
 	var column := slot % PILOTS_PER_ROW
+	@warning_ignore("integer_division")
 	var row := slot / PILOTS_PER_ROW
 	var side := ceilf(column * 0.5) * (1.0 if column % 2 == 1 else -1.0)
 	return Vector3(side, 0.0, row) * PILOT_SPACING

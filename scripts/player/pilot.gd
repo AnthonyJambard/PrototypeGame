@@ -9,6 +9,7 @@ signal state_changed(previous: StringName, current: StringName)
 signal jumped(kind: JumpKind)
 signal teleported
 ## The server corrected the predicted position. The offset is old position minus new position.
+@warning_ignore("unused_signal") # PredictedPilotDriver emits it.
 signal corrected(offset: Vector3)
 
 enum JumpKind { GROUND, AIR, WALL }
