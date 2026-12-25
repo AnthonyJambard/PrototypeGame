@@ -36,12 +36,11 @@ func show_connecting(address: String) -> void:
 
 
 func _request_join() -> void:
-	var parts := _address.text.strip_edges().split(":")
-	if parts[0].is_empty():
-		show_message("Type the address of the host.")
-		return
-	var port := parts[1].to_int() if parts.size() == 2 else NetworkSession.DEFAULT_PORT
-	join_requested.emit(parts[0], port)
+	var address := HostAddress.parse(_address.text)
+	if address.error.is_empty():
+		join_requested.emit(address.host, address.port)
+	else:
+		show_message(address.error)
 
 
 func _set_enabled(is_enabled: bool) -> void:
