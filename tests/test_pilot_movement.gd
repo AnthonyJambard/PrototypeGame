@@ -129,6 +129,19 @@ func test_wall_run_is_fast_level_and_limited_in_time() -> void:
 	assert(_pilot.get_state() != PilotState.WALL_RUN, "The wall run must end")
 
 
+func test_wall_run_sinks_no_faster_than_the_limit() -> void:
+	await _add_wall_and_settle()
+	await _settle(Vector3(0.0, 6.0, 0.0))
+	_pilot.velocity.z = -9.0
+	_pilot.command.move = Vector2(0.0, 1.0)
+	_run_until(func() -> bool: return _pilot.get_state() == PilotState.WALL_RUN)
+	var fastest := 0.0
+	while _pilot.get_state() == PilotState.WALL_RUN:
+		fastest = maxf(fastest, -_pilot.velocity.y)
+		_run(TICK)
+	_assert_near(fastest, _pilot.settings.wall_run_max_sink_speed, 0.01, "Fastest sink speed")
+
+
 func test_wall_jump_pushes_away_and_restores_the_double_jump() -> void:
 	await _add_wall_and_settle()
 	_sprint(0.5)

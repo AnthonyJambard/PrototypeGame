@@ -33,7 +33,8 @@ func update_velocity(delta: float) -> void:
 		pilot.velocity.y = move_toward(
 				pilot.velocity.y, 0.0, settings.wall_run_vertical_deceleration * delta)
 	else:
-		pilot.velocity.y -= settings.wall_run_gravity * delta
+		pilot.velocity.y = maxf(
+				pilot.velocity.y - settings.wall_run_gravity * delta, -settings.wall_run_max_sink_speed)
 
 
 func next_state() -> StringName:
