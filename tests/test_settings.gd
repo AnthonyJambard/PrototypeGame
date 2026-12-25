@@ -81,7 +81,7 @@ func test_anti_aliasing_uses_one_method() -> void:
 
 func test_fsr_mode_and_taa() -> void:
 	var upscaling := FsrUpscaling.new("vulkan", "forward_plus")
-	var video := VideoSettings.new(get_viewport(), upscaling)
+	var video := VideoSettings.new(get_tree(), get_viewport(), upscaling)
 	var fsr := video.get_setting("fsr")
 	var anti_aliasing := video.get_setting("anti_aliasing")
 	for mode: String in FsrUpscaling.Quality:
@@ -93,10 +93,33 @@ func test_fsr_mode_and_taa() -> void:
 	upscaling.free()
 
 
-func test_fsr_is_hidden_without_vulkan() -> void:
-	var upscaling := FsrUpscaling.new("opengl3", "gl_compatibility")
-	assert(not UpscalingSetting.new(upscaling).is_available(), "OpenGL must not show FSR")
+func test_menu_gives_the_reason_when_fsr_is_not_available() -> void:
+	var upscaling := FsrUpscaling.new("metal", "forward_plus")
+	var row := (load("res://scenes/ui/settings/option_row.tscn") as PackedScene).instantiate()
+	add_child(row)
+	(row as OptionRow).show_setting(UpscalingSetting.new(upscaling))
+	assert((row as OptionRow).options.disabled, "Metal must not let the player change FSR")
+	assert((row as OptionRow).reason_label.text.contains("Metal"), "The reason must name the driver")
 	upscaling.free()
+
+
+func test_ambient_occlusion_applies_to_maps_now_and_later() -> void:
+	var setting := GameSettings.video.get_setting("ambient_occlusion")
+	var first := _add_world_environment()
+	setting.select(&"high")
+	assert(first.environment.ssao_enabled, "The map that is loaded must change")
+	var second := _add_world_environment()
+	assert(second.environment.ssao_enabled, "A map that loads later must change")
+	setting.select(&"off")
+	assert(not first.environment.ssao_enabled and not second.environment.ssao_enabled,
+			"Off must apply to all maps")
+
+
+func _add_world_environment() -> WorldEnvironment:
+	var world := WorldEnvironment.new()
+	world.environment = Environment.new()
+	add_child(world)
+	return world
 
 
 func _is_pressed_by(action: StringName, event: InputEvent) -> bool:

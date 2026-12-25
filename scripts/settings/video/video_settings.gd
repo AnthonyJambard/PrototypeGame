@@ -5,12 +5,13 @@ extends SettingsSection
 var settings: Array[ChoiceSetting] = []
 
 
-func _init(viewport: Viewport, upscaling: FsrUpscaling) -> void:
+func _init(tree: SceneTree, viewport: Viewport, upscaling: FsrUpscaling) -> void:
 	add_setting(WindowModeSetting.new())
 	add_setting(VsyncSetting.new())
 	add_setting(FrameLimitSetting.new())
 	add_setting(UpscalingSetting.new(upscaling))
 	add_setting(AntiAliasingSetting.new(viewport, upscaling))
+	add_setting(AmbientOcclusionSetting.new(tree))
 
 
 func add_setting(setting: ChoiceSetting) -> void:

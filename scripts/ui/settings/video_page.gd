@@ -7,5 +7,4 @@ func _get_section() -> SettingsSection:
 
 func _add_rows() -> void:
 	for setting in GameSettings.video.settings:
-		if setting.is_available():
-			(_add_row() as OptionRow).show_setting(setting)
+		(_add_row() as OptionRow).show_setting(setting)
