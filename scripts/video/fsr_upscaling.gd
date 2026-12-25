@@ -31,6 +31,13 @@ const SCALING_MODES: Dictionary[Method, Viewport.Scaling3DMode] = {
 	Method.METALFX: Viewport.SCALING_3D_MODE_METALFX_TEMPORAL,
 }
 
+const DRIVER_NAMES: Dictionary[String, String] = {
+	"d3d12": "Direct3D 12",
+	"opengl3": "OpenGL",
+	"opengl3_angle": "OpenGL",
+	"opengl3_es": "OpenGL",
+}
+
 ## Render scale of each axis. These are the FSR 2 values from AMD. MetalFX uses them too.
 const RENDER_SCALES: Dictionary[Quality, float] = {
 	Quality.NATIVE_AA: 1.0,
@@ -54,6 +61,8 @@ var method: Method:
 	get:
 		return _method
 
+var _driver: String
+var _rendering_method: String
 var _method: Method
 var _min_scale := 0.0
 var _original_mode: Viewport.Scaling3DMode
@@ -65,6 +74,8 @@ func _init(
 		driver := RenderingServer.get_current_rendering_driver_name(),
 		rendering_method := RenderingServer.get_current_rendering_method(),
 		metalfx := MetalFxSupport.detect()) -> void:
+	_driver = driver
+	_rendering_method = rendering_method
 	if rendering_method != "forward_plus":
 		return
 	if driver == "vulkan":
@@ -93,6 +104,17 @@ func is_active() -> bool:
 ## False if the render scale of the mode is too small for the device.
 func is_quality_available(mode: Quality) -> bool:
 	return mode == Quality.OFF or RENDER_SCALES[mode] >= _min_scale
+
+
+## Tells the player why there is no upscaler. Empty if it is available.
+func get_unavailable_reason() -> String:
+	if is_available():
+		return ""
+	if _driver not in ["vulkan", "metal"]:
+		return "Upscaling needs Vulkan or Metal. The game uses %s." % DRIVER_NAMES.get(_driver, _driver)
+	if _rendering_method != "forward_plus":
+		return "Upscaling needs the Forward+ renderer."
+	return "This Mac does not support MetalFX."
 
 
 func _apply() -> void:

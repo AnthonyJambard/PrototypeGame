@@ -32,9 +32,14 @@ func select(new_value: StringName) -> void:
 	changed.emit()
 
 
-## False if this computer cannot use the setting. The menu then does not show it.
+## False if this computer cannot use the setting. The menu then does not let the player change it.
 func is_available() -> bool:
 	return true
+
+
+## Tells the player why the setting is not available.
+func get_unavailable_reason() -> String:
+	return ""
 
 
 ## False for a choice that has no effect at this time, because of a different setting.

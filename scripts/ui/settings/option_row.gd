@@ -1,8 +1,11 @@
 class_name OptionRow
 extends HBoxContainer
-## One [ChoiceSetting] as a label and a drop-down list.
+## One [ChoiceSetting] as a label and a drop-down list, with the reason if it is not available.
+
+const UNAVAILABLE_TEXT := "Not Available"
 
 @export var name_label: Label
+@export var reason_label: Label
 @export var options: OptionButton
 
 var _setting: ChoiceSetting
@@ -29,3 +32,9 @@ func refresh() -> void:
 		options.set_item_disabled(index, not _setting.is_choice_available(choice))
 		if choice == _setting.value:
 			options.select(index)
+	var is_available := _setting.is_available()
+	options.disabled = not is_available
+	reason_label.visible = not is_available
+	if not is_available:
+		options.text = UNAVAILABLE_TEXT
+		reason_label.text = _setting.get_unavailable_reason()

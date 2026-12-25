@@ -45,6 +45,7 @@ func test_other_drivers_do_not_change_the_viewport() -> void:
 	for renderer in renderers:
 		var upscaling := _add_upscaling(renderer[0], renderer[1])
 		assert(not upscaling.is_available(), "FSR must not be available on %s" % renderer)
+		assert(not upscaling.get_unavailable_reason().is_empty(), "The menu needs a reason")
 		upscaling.quality = FsrUpscaling.Quality.PERFORMANCE
 		_assert_viewport_is_original(str(renderer))
 		upscaling.free()

@@ -2,14 +2,23 @@
 
 [ext_resource type="Script" path="res://scripts/ui/settings/option_row.gd" id="1_row"]
 
-[node name="OptionRow" type="HBoxContainer" node_paths=PackedStringArray("name_label", "options")]
+[node name="OptionRow" type="HBoxContainer" node_paths=PackedStringArray("options", "name_label", "reason_label")]
 script = ExtResource("1_row")
-name_label = NodePath("NameLabel")
 options = NodePath("Options")
+name_label = NodePath("Names/NameLabel")
+reason_label = NodePath("Names/ReasonLabel")
 
-[node name="NameLabel" type="Label" parent="."]
+[node name="Names" type="VBoxContainer" parent="."]
 size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="NameLabel" type="Label" parent="Names"]
 text = "Setting"
+
+[node name="ReasonLabel" type="Label" parent="Names"]
+visible = false
+theme_type_variation = &"HintLabel"
 
 [node name="Options" type="OptionButton" parent="."]
 custom_minimum_size = Vector2(260, 0)
