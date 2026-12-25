@@ -21,5 +21,4 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 
 [rendering]
 
-rendering_device/driver.macos="vulkan"
 rendering_device/fallback_to_d3d12=false
