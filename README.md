@@ -33,6 +33,16 @@ Example: `godot --headless --path . -- --server --port=7777`
 - Other pilots are shown 8 ticks (62.5 ms) in the past, so that late packets do not cause jumps.
 - A new value that changes pilot movement must be in `PilotSnapshot` and `PilotCodec`.
 
+## FSR upscaling
+
+On Vulkan, the game uses AMD FSR 2.2 in the Quality mode. On Metal and OpenGL, FSR is off.
+The autoload `Upscaling` (`scripts/video/fsr_upscaling.gd`) controls it:
+
+```gdscript
+if Upscaling.is_available():
+	Upscaling.quality = FsrUpscaling.Quality.BALANCED
+```
+
 ## Development
 
 - Open the project with Godot 4.8 (standard version).
