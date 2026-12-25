@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/pilot.gd" id="1_pilot"]
+[ext_resource type="Resource" path="res://resources/player/pilot_movement.tres" id="2_settings"]
+[ext_resource type="Script" path="res://scripts/player/pilot_wall_sensor.gd" id="3_sensor"]
+[ext_resource type="Script" path="res://scripts/player/states/pilot_ground_state.gd" id="4_ground"]
+[ext_resource type="Script" path="res://scripts/player/states/pilot_air_state.gd" id="5_air"]
+[ext_resource type="Script" path="res://scripts/player/states/pilot_slide_state.gd" id="6_slide"]
+[ext_resource type="Script" path="res://scripts/player/states/pilot_wall_run_state.gd" id="7_wall_run"]
+[ext_resource type="Script" path="res://scripts/player/local_pilot_input.gd" id="8_input"]
+[ext_resource type="Script" path="res://scripts/player/pilot_camera_rig.gd" id="9_camera"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+resource_local_to_scene = true
+radius = 0.4
+height = 1.8
+
+[node name="Pilot" type="CharacterBody3D"]
+collision_layer = 2
+floor_snap_length = 0.3
+script = ExtResource("1_pilot")
+settings = ExtResource("2_settings")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="WallSensor" type="Node3D" parent="." node_paths=PackedStringArray("pilot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("3_sensor")
+pilot = NodePath("..")
+
+[node name="States" type="Node" parent="."]
+
+[node name="Ground" type="Node" parent="States"]
+script = ExtResource("4_ground")
+
+[node name="Air" type="Node" parent="States"]
+script = ExtResource("5_air")
+
+[node name="Slide" type="Node" parent="States"]
+script = ExtResource("6_slide")
+
+[node name="WallRun" type="Node" parent="States"]
+script = ExtResource("7_wall_run")
+
+[node name="LocalInput" type="Node" parent="." node_paths=PackedStringArray("pilot")]
+process_physics_priority = -10
+script = ExtResource("8_input")
+pilot = NodePath("..")
+
+[node name="CameraRig" type="Node3D" parent="." node_paths=PackedStringArray("pilot", "input", "camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+script = ExtResource("9_camera")
+pilot = NodePath("..")
+input = NodePath("../LocalInput")
+camera = NodePath("Camera")
+
+[node name="Camera" type="Camera3D" parent="CameraRig"]
+fov = 75.0
+near = 0.05
