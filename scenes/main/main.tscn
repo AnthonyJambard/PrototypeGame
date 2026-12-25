@@ -2,12 +2,45 @@
 
 [ext_resource type="PackedScene" path="res://scenes/maps/movement_test.tscn" id="1_map"]
 [ext_resource type="Script" path="res://scripts/player/pilot_spawner.gd" id="2_spawner"]
-[ext_resource type="PackedScene" path="res://scenes/player/pilot.tscn" id="3_pilot"]
+[ext_resource type="PackedScene" path="res://scenes/player/network_pilot.tscn" id="3_pilot"]
+[ext_resource type="Script" path="res://scripts/main/main.gd" id="4_main"]
+[ext_resource type="Script" path="res://scripts/network/network_session.gd" id="5_session"]
+[ext_resource type="Script" path="res://scripts/network/pilot_pose_broadcaster.gd" id="6_broadcaster"]
+[ext_resource type="PackedScene" path="res://scenes/ui/connect_menu.tscn" id="7_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/escape_menu.tscn" id="8_escape_menu"]
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" node_paths=PackedStringArray("session", "spawner", "menu", "escape_menu")]
+script = ExtResource("4_main")
+session = NodePath("NetworkSession")
+spawner = NodePath("PilotSpawner")
+menu = NodePath("Interface/ConnectMenu")
+escape_menu = NodePath("EscapeMenu")
 
 [node name="Map" parent="." instance=ExtResource("1_map")]
 
-[node name="PilotSpawner" type="Node3D" parent="."]
+[node name="MenuCamera" type="Camera3D" parent="."]
+transform = Transform3D(0.707107, -0.241845, 0.664463, 0, 0.939693, 0.34202, -0.707107, -0.241845, 0.664463, 24, 14, 44)
+current = true
+
+[node name="Pilots" type="Node3D" parent="."]
+
+[node name="NetworkSession" type="Node" parent="."]
+script = ExtResource("5_session")
+
+[node name="ConnectTimer" type="Timer" parent="NetworkSession"]
+one_shot = true
+
+[node name="PilotSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Pilots")
 script = ExtResource("2_spawner")
 pilot_scene = ExtResource("3_pilot")
+
+[node name="PoseBroadcaster" type="Node" parent="." node_paths=PackedStringArray("spawner")]
+script = ExtResource("6_broadcaster")
+spawner = NodePath("../PilotSpawner")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="ConnectMenu" parent="Interface" instance=ExtResource("7_menu")]
+
+[node name="EscapeMenu" parent="." instance=ExtResource("8_escape_menu")]

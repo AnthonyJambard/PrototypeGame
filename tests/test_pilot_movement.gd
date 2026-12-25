@@ -3,7 +3,7 @@ extends Node
 ##
 ## The tests call `simulate()` directly, so many ticks run in one physics frame.
 
-const TICK := 1.0 / 60.0
+const TICK := 1.0 / 128.0
 const PILOT_SCENE := preload("res://scenes/player/pilot.tscn")
 
 var _pilot: Pilot

@@ -2,12 +2,8 @@ class_name PilotWallRunState
 extends PilotState
 ## Run along a wall. The pilot sinks after a delay and falls off after the time limit.
 
-var _time := 0.0
-
-
 func enter() -> void:
 	var settings := pilot.settings
-	_time = 0.0
 	pilot.restore_air_jumps()
 	pilot.velocity.y = clampf(
 			pilot.velocity.y, -settings.wall_run_max_sink_speed, settings.wall_run_max_rise_speed)
@@ -19,7 +15,7 @@ func exit() -> void:
 
 
 func update_velocity(delta: float) -> void:
-	_time += delta
+	time += delta
 	var normal := pilot.wall_contact.normal
 	if pilot.is_jump_requested():
 		pilot.jump_from_wall(normal)
@@ -33,7 +29,7 @@ func update_velocity(delta: float) -> void:
 	speed = move_toward(speed, settings.wall_run_speed, rate * delta)
 	pilot.set_horizontal_velocity(
 			along.normalized() * speed - normal * settings.wall_run_stick_speed)
-	if _time < settings.wall_run_gravity_delay:
+	if time < settings.wall_run_gravity_delay:
 		pilot.velocity.y = move_toward(
 				pilot.velocity.y, 0.0, settings.wall_run_vertical_deceleration * delta)
 	else:
@@ -58,7 +54,7 @@ func _must_let_go() -> bool:
 	var along := pilot.get_horizontal_velocity().slide(pilot.wall_contact.normal)
 	var intent := pilot.command.wish_direction().dot(along.normalized())
 	return (
-			_time >= settings.wall_run_max_time
+			time >= settings.wall_run_max_time
 			or pilot.command.crouch
 			or along.length() < settings.wall_run_start_speed
 			or intent < settings.wall_run_min_intent

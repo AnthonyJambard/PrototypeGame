@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/pilot.tscn" id="1_pilot"]
+[ext_resource type="Script" path="res://scripts/network/pilot_net_sync.gd" id="2_sync"]
+[ext_resource type="PackedScene" path="res://scenes/player/pilot_avatar.tscn" id="3_avatar"]
+
+[node name="NetworkPilot" instance=ExtResource("1_pilot")]
+
+[node name="NetSync" type="Node" parent="." node_paths=PackedStringArray("pilot")]
+script = ExtResource("2_sync")
+pilot = NodePath("..")
+
+[node name="Avatar" parent="." node_paths=PackedStringArray("pilot") instance=ExtResource("3_avatar")]
+pilot = NodePath("..")

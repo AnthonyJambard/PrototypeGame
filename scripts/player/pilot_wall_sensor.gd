@@ -9,8 +9,10 @@ const MAX_WALL_TILT := 0.1
 ## Maximum distance from the sensor to the wall surface.
 @export var reach := 0.75
 
-var _last_wall: PilotWallContact
-var _last_height := 0.0
+## The last wall that the pilot used, or null.
+var last_wall: PilotWallContact
+## The height at which the pilot left the last wall.
+var last_height := 0.0
 
 
 ## Looks to the two sides of `direction`, and diagonally forward.
@@ -34,7 +36,7 @@ func find_wall(direction: Vector3) -> PilotWallContact:
 	if absf(normal.y) > MAX_WALL_TILT or (global_position - hit_position).dot(normal) > reach:
 		return null
 	normal.y = 0.0
-	return PilotWallContact.new(normal.normalized(), hit.collider_id)
+	return PilotWallContact.new(normal.normalized(), _wall_id(hit.collider))
 
 
 func has_ground_clearance(clearance: float) -> bool:
@@ -42,20 +44,25 @@ func has_ground_clearance(clearance: float) -> bool:
 
 
 func remember(contact: PilotWallContact) -> void:
-	_last_wall = contact
-	_last_height = pilot.global_position.y
+	last_wall = contact
+	last_height = pilot.global_position.y
 
 
 func forget() -> void:
-	_last_wall = null
+	last_wall = null
 
 
 ## True if the pilot used this wall last and is not yet low enough to use it again.
 func is_used(contact: PilotWallContact) -> bool:
 	return (
-			contact.is_same_wall(_last_wall)
-			and pilot.global_position.y > _last_height - pilot.settings.wall_run_reuse_drop
+			contact.is_same_wall(last_wall)
+			and pilot.global_position.y > last_height - pilot.settings.wall_run_reuse_drop
 	)
+
+
+## The path from the pilot is the same on all computers. An instance id is not.
+func _wall_id(collider: Node) -> int:
+	return String(pilot.get_path_to(collider)).hash()
 
 
 func _cast(from: Vector3, motion: Vector3) -> Dictionary:

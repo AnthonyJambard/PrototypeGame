@@ -2,36 +2,39 @@ class_name LocalPilotInput
 extends Node
 ## Changes keyboard and mouse input into a [PilotCommand] for the pilot of this computer.
 
+const GROUP := &"local_pilot_input"
 const MAX_PITCH := deg_to_rad(89.0)
 
 @export var pilot: Pilot
 ## Radians for each pixel of mouse movement.
 @export var mouse_sensitivity := 0.002
 
+## Set it to false while a menu is open. The pilot then gets no input, but the game continues.
+var is_enabled := true
 ## Current view angles in radians. The camera reads them each frame, so the view has no tick delay.
 var yaw := 0.0
 var pitch := 0.0
 
 
 func _ready() -> void:
-	var is_local := pilot.is_multiplayer_authority()
-	set_physics_process(is_local)
-	set_process_unhandled_input(is_local)
+	set_physics_process(pilot.is_local)
+	set_process_unhandled_input(pilot.is_local)
 	_read_pilot_view()
 	pilot.teleported.connect(_read_pilot_view)
-	if is_local:
+	if pilot.is_local:
+		add_to_group(GROUP)
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _exit_tree() -> void:
-	if pilot.is_multiplayer_authority():
+	if pilot.is_local:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif event is InputEventMouseButton and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if not is_enabled:
+		return
+	if event is InputEventMouseButton and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -51,9 +54,11 @@ func turn_view(angles: Vector2) -> void:
 
 func _create_command() -> PilotCommand:
 	var command := PilotCommand.new()
-	command.move = Input.get_vector(&"move_left", &"move_right", &"move_back", &"move_forward")
 	command.yaw = yaw
 	command.pitch = pitch
+	if not is_enabled:
+		return command
+	command.move = Input.get_vector(&"move_left", &"move_right", &"move_back", &"move_forward")
 	command.jump_pressed = Input.is_action_just_pressed(&"jump")
 	command.sprint = Input.is_action_pressed(&"sprint")
 	command.crouch = Input.is_action_pressed(&"crouch")

@@ -8,12 +8,21 @@ extends CharacterBody3D
 signal state_changed(previous: StringName, current: StringName)
 signal jumped(kind: JumpKind)
 signal teleported
+## The server corrected the predicted position. The offset is old position minus new position.
+signal corrected(offset: Vector3)
 
 enum JumpKind { GROUND, AIR, WALL }
 
 const HEADROOM_MARGIN := 0.02
+## An upward speed that is too low to see, but that removes the floor contact.
+const FLOOR_RESET_SPEED := 0.001
 
 @export var settings: PilotMovementSettings
+
+## True if the player of this computer controls the pilot. Set it before the pilot enters the tree.
+var is_local := true
+## False if another node calls [method simulate]. Set it before the pilot is ready.
+var simulates_itself := true
 
 var command := PilotCommand.new()
 var is_crouched := false
@@ -43,13 +52,14 @@ func _ready() -> void:
 		_states[state.name] = state
 	_set_body_height(settings.stand_height)
 	_restore_air_state()
+	set_physics_process(simulates_itself)
 
 
 func _physics_process(delta: float) -> void:
 	simulate(delta)
 
 
-## Moves the pilot by one tick. Call it only in a physics frame.
+## Moves the pilot by one tick. Call it only in a physics frame, with the delta of the engine tick.
 func simulate(delta: float) -> void:
 	jumped_this_tick = false
 	_jump_buffer_left = maxf(_jump_buffer_left - delta, 0.0)
@@ -76,6 +86,10 @@ func get_horizontal_velocity() -> Vector3:
 func set_horizontal_velocity(value: Vector3) -> void:
 	velocity.x = value.x
 	velocity.z = value.z
+
+
+func get_body_height() -> float:
+	return _capsule.height
 
 
 func get_eye_height() -> float:
@@ -136,6 +150,58 @@ func teleport(target: Transform3D) -> void:
 	teleported.emit()
 
 
+## Copies all values that have an effect on the next ticks.
+func capture() -> PilotSnapshot:
+	var snapshot := PilotSnapshot.new()
+	snapshot.position = global_position
+	snapshot.velocity = velocity
+	snapshot.state = _state.name
+	snapshot.state_time = _state.time
+	snapshot.is_on_floor = is_on_floor()
+	snapshot.is_crouched = is_crouched
+	snapshot.air_jumps_left = air_jumps_left
+	snapshot.slide_boost_cooldown_left = slide_boost_cooldown_left
+	snapshot.jump_buffer_left = _jump_buffer_left
+	snapshot.coyote_left = _coyote_left
+	snapshot.coyote_wall_normal = _coyote_wall_normal
+	snapshot.wall_contact = wall_contact
+	snapshot.last_wall = wall_sensor.last_wall
+	snapshot.last_wall_height = wall_sensor.last_height
+	return snapshot
+
+
+## Goes back to a captured moment. Call it only in a physics frame.
+func restore(snapshot: PilotSnapshot) -> void:
+	_set_crouched(snapshot.is_crouched)
+	global_position = snapshot.position
+	_restore_floor_contact(snapshot.is_on_floor)
+	global_position = snapshot.position
+	velocity = snapshot.velocity
+	_state = _states[snapshot.state]
+	_state.time = snapshot.state_time
+	air_jumps_left = snapshot.air_jumps_left
+	slide_boost_cooldown_left = snapshot.slide_boost_cooldown_left
+	_jump_buffer_left = snapshot.jump_buffer_left
+	_coyote_left = snapshot.coyote_left
+	_coyote_wall_normal = snapshot.coyote_wall_normal
+	wall_contact = snapshot.wall_contact
+	wall_sensor.last_wall = snapshot.last_wall
+	wall_sensor.last_height = snapshot.last_wall_height
+
+
+## Shows a pose from the server without a simulation.
+func apply_pose(pose: PilotPose) -> void:
+	global_position = pose.position
+	command.yaw = pose.yaw
+	command.pitch = pose.pitch
+	global_rotation = Vector3(0.0, pose.yaw, 0.0)
+	_set_crouched(pose.is_crouched)
+	if _state.name != pose.state:
+		var previous := _state.name
+		_state = _states[pose.state]
+		state_changed.emit(previous, pose.state)
+
+
 func _restore_air_state() -> void:
 	_change_state(PilotState.AIR)
 	_jump_buffer_left = 0.0
@@ -152,6 +218,7 @@ func _change_state(next: StringName) -> void:
 	if _state != null:
 		_state.exit()
 	_state = _states[next]
+	_state.time = 0.0
 	_state.enter()
 	state_changed.emit(previous, next)
 
@@ -178,13 +245,25 @@ func _update_crouch() -> void:
 		return
 	if is_crouched and not _has_headroom():
 		return
-	is_crouched = command.crouch
+	_set_crouched(command.crouch)
+
+
+func _set_crouched(value: bool) -> void:
+	is_crouched = value
 	_set_body_height(settings.crouch_height if is_crouched else settings.stand_height)
 
 
 func _set_body_height(height: float) -> void:
 	_capsule.height = height
 	_collision.position.y = height * 0.5
+
+
+## The engine keeps the floor flag of the last move, and only a move or a snap can change it.
+func _restore_floor_contact(on_floor: bool) -> void:
+	velocity = Vector3.UP * FLOOR_RESET_SPEED
+	move_and_slide()
+	if on_floor:
+		apply_floor_snap()
 
 
 func _has_headroom() -> bool:

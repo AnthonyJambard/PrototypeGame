@@ -18,6 +18,12 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 [autoload]
 
 Upscaling="*res://scripts/video/fsr_upscaling.gd"
+GameSettings="*res://scripts/settings/game_settings.gd"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [input]
 
@@ -57,6 +63,8 @@ crouch={
 
 [physics]
 
+common/physics_ticks_per_second=128
+common/max_physics_steps_per_frame=16
 common/physics_interpolation=true
 3d/physics_engine="Jolt Physics"
 
