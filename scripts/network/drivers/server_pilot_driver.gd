@@ -3,6 +3,7 @@ extends PilotDriver
 ## On the server: simulates the pilot of a client from the commands of that client.
 
 var _buffer := CommandBuffer.new()
+var _lost_ticks := LostTickCounter.new()
 
 
 func _ready() -> void:
@@ -10,6 +11,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_buffer.add_lost_ticks(_lost_ticks.update(Time.get_ticks_usec()))
 	for command in _buffer.take():
 		pilot.command = command
 		pilot.simulate(delta)

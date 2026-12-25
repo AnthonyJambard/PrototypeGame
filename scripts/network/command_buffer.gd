@@ -15,10 +15,20 @@ const MEASURE_TICKS := 64
 ## Commands that stay in the buffer to cover small changes in the packet delay.
 const SPARE_COMMANDS := 1
 
+
+class PendingCommand:
+	var sequence: int
+	var command: PilotCommand
+
+	func _init(command_sequence: int, pending_command: PilotCommand) -> void:
+		sequence = command_sequence
+		command = pending_command
+
+
 ## The number of the last command that the server used. Zero before the first command.
 var last_sequence := 0
 
-var _pending: Array[PilotCommand] = []
+var _pending: Array[PendingCommand] = []
 var _newest_sequence := 0
 var _last_command: PilotCommand
 var _wait_ticks := 0
@@ -29,12 +39,13 @@ var _lowest_count := MAX_PENDING
 
 
 ## Adds commands with consecutive numbers. It ignores the commands that it already has.
+## There can be a gap between two calls, because packets can be lost.
 func add(first_sequence: int, commands: Array[PilotCommand]) -> void:
 	for i in commands.size():
 		var sequence := first_sequence + i
 		if sequence > _newest_sequence:
 			_newest_sequence = sequence
-			_pending.append(commands[i])
+			_pending.append(PendingCommand.new(sequence, commands[i]))
 	_keep_newest(MAX_PENDING)
 
 
@@ -54,6 +65,11 @@ func take() -> Array[PilotCommand]:
 		commands.append(_take_first())
 	_measure()
 	return commands
+
+
+## Lets the client catch up after the server lost ticks. The client sent commands for that time.
+func add_lost_ticks(ticks: int) -> void:
+	_add_credit(ticks, MAX_PENDING)
 
 
 func has_started() -> bool:
@@ -76,8 +92,9 @@ func _wait() -> Array[PilotCommand]:
 
 
 func _take_first() -> PilotCommand:
-	_last_command = _pending.pop_front()
-	last_sequence = _newest_sequence - _pending.size()
+	var next: PendingCommand = _pending.pop_front()
+	last_sequence = next.sequence
+	_last_command = next.command
 	return _last_command
 
 
@@ -86,8 +103,9 @@ func _keep_newest(count: int) -> void:
 		_pending = _pending.slice(-count)
 
 
-func _add_credit(ticks: float) -> void:
-	_credit = minf(_credit + ticks, MAX_WAIT_TICKS)
+## The limit stops the increase, but it does not remove credit that is already there.
+func _add_credit(ticks: float, limit := float(MAX_WAIT_TICKS)) -> void:
+	_credit = maxf(_credit, minf(_credit + ticks, limit))
 
 
 ## Finds how many commands were always in the buffer. They only add delay.
