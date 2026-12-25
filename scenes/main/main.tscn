@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/network/pilot_pose_broadcaster.gd" id="6_broadcaster"]
 [ext_resource type="PackedScene" path="res://scenes/ui/connect_menu.tscn" id="7_menu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/escape_menu.tscn" id="8_escape_menu"]
+[ext_resource type="Script" path="res://scripts/player/pilot_fall_guard.gd" id="9_fall_guard"]
 
 [node name="Main" type="Node3D" node_paths=PackedStringArray("session", "spawner", "menu", "escape_menu")]
 script = ExtResource("4_main")
@@ -37,6 +38,10 @@ pilot_scene = ExtResource("3_pilot")
 
 [node name="PoseBroadcaster" type="Node" parent="." node_paths=PackedStringArray("spawner")]
 script = ExtResource("6_broadcaster")
+spawner = NodePath("../PilotSpawner")
+
+[node name="FallGuard" type="Node" parent="." node_paths=PackedStringArray("spawner")]
+script = ExtResource("9_fall_guard")
 spawner = NodePath("../PilotSpawner")
 
 [node name="Interface" type="CanvasLayer" parent="."]
