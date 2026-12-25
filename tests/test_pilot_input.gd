@@ -25,6 +25,13 @@ func test_actions_make_a_command() -> void:
 	assert(_pilot.command.sprint and _pilot.command.crouch, "Sprint and crouch must be active")
 
 
+func test_disabled_input_gives_an_idle_command() -> void:
+	Input.action_press(&"move_forward")
+	_input.is_enabled = false
+	await _wait_ticks(2)
+	assert(_pilot.command.move == Vector2.ZERO, "An open menu must stop the pilot")
+
+
 func test_jump_action_jumps_one_time() -> void:
 	var jumps: Array[Pilot.JumpKind] = []
 	_pilot.jumped.connect(func(kind: Pilot.JumpKind) -> void: jumps.append(kind))

@@ -7,8 +7,12 @@ const GROUND := &"Ground"
 const AIR := &"Air"
 const SLIDE := &"Slide"
 const WALL_RUN := &"WallRun"
+## All states. The network sends the index, so the order must be the same on all computers.
+const ALL: Array[StringName] = [GROUND, AIR, SLIDE, WALL_RUN]
 
 var pilot: Pilot
+## Seconds in this state. A state that needs it must increase it.
+var time := 0.0
 
 
 func enter() -> void:

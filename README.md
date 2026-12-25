@@ -14,6 +14,25 @@ A proof of concept and learning experience for Godot game design
 To run on a wall, jump beside it at speed and hold W. Press Space to jump off.
 The movement values are in `resources/player/pilot_movement.tres`.
 
+## Multiplayer
+
+The server simulates the game at 128 ticks per second and has authority. The start menu can host or
+join a game. The host must open UDP port 7777 for players on the internet.
+
+| Option (after `--`) | Action |
+|---|---|
+| `--host` | Host and play immediately |
+| `--join=ADDRESS` | Join a host immediately |
+| `--server` | Start a server without a player. Use it with `--headless`. |
+| `--port=NUMBER` | Use a different port |
+
+Example: `godot --headless --path . -- --server --port=7777`
+
+- The client moves its own pilot immediately and sends its commands, not its position.
+- The server simulates the commands and sends the result. The client corrects a difference.
+- Other pilots are shown 8 ticks (62.5 ms) in the past, so that late packets do not cause jumps.
+- A new value that changes pilot movement must be in `PilotSnapshot` and `PilotCodec`.
+
 ## Development
 
 - Open the project with Godot 4.8 (standard version).
