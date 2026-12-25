@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/maps/greybox/world_grid.gdshader" id="1_grid"]
+
+[resource]
+shader = ExtResource("1_grid")
+shader_parameter/base_color = Color(0.1, 0.5, 0.6, 1)
+shader_parameter/line_color = Color(0.9, 0.9, 0.9, 1)
+shader_parameter/line_width = 0.03

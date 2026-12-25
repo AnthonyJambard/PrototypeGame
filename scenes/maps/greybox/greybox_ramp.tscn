@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/greybox/greybox_ramp.gd" id="1_script"]
+[ext_resource type="Material" path="res://assets/maps/greybox/platform.tres" id="2_material"]
+
+[sub_resource type="PrismMesh" id="Mesh_1"]
+resource_local_to_scene = true
+left_to_right = 1.0
+
+[sub_resource type="ConvexPolygonShape3D" id="Shape_1"]
+resource_local_to_scene = true
+
+[node name="GreyboxRamp" type="StaticBody3D"]
+script = ExtResource("1_script")
+material = ExtResource("2_material")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+mesh = SubResource("Mesh_1")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_1")

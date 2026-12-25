@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/maps/greybox/greybox_ramp.tscn" id="1_greybox_ramp"]
+[ext_resource type="Material" path="res://assets/maps/greybox/platform.tres" id="2_platform"]
+[ext_resource type="PackedScene" path="res://scenes/maps/greybox/greybox_block.tscn" id="3_greybox_block"]
+[ext_resource type="Material" path="res://assets/maps/greybox/wall_run.tres" id="4_wall_run"]
+
+[node name="WallRunZone" type="Node3D"]
+
+[node name="Title" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+pixel_size = 0.02
+text = "WALL RUN"
+font_size = 96
+outline_size = 24
+
+[node name="Ramp" parent="." instance=ExtResource("1_greybox_ramp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+size = Vector3(5, 3, 12)
+material = ExtResource("2_platform")
+
+[node name="PlatformStart" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+size = Vector3(5, 3, 6)
+material = ExtResource("2_platform")
+
+[node name="SingleWall" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -24)
+size = Vector3(0.5, 9, 14)
+material = ExtResource("4_wall_run")
+
+[node name="PlatformMiddle" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -33)
+size = Vector3(5, 3, 6)
+material = ExtResource("2_platform")
+
+[node name="AlternateWallLeft" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -41)
+size = Vector3(0.5, 9, 12)
+material = ExtResource("4_wall_run")
+
+[node name="AlternateWallRight" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -51)
+size = Vector3(0.5, 9, 12)
+material = ExtResource("4_wall_run")
+
+[node name="PlatformEnd" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -59)
+size = Vector3(5, 3, 6)
+material = ExtResource("2_platform")

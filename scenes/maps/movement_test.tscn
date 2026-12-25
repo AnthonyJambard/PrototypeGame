@@ -1,0 +1,64 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/maps/greybox/greybox_block.tscn" id="1_greybox_block"]
+[ext_resource type="Material" path="res://assets/maps/greybox/floor.tres" id="2_floor"]
+[ext_resource type="Material" path="res://assets/maps/greybox/boundary.tres" id="3_boundary"]
+[ext_resource type="PackedScene" path="res://scenes/maps/movement_test/slide_zone.tscn" id="4_slide_zone"]
+[ext_resource type="PackedScene" path="res://scenes/maps/movement_test/gap_zone.tscn" id="5_gap_zone"]
+[ext_resource type="PackedScene" path="res://scenes/maps/movement_test/run_zone.tscn" id="6_run_zone"]
+[ext_resource type="PackedScene" path="res://scenes/maps/movement_test/jump_zone.tscn" id="7_jump_zone"]
+[ext_resource type="PackedScene" path="res://scenes/maps/movement_test/wall_run_zone.tscn" id="8_wall_run_zone"]
+[ext_resource type="Environment" path="res://assets/maps/greybox/daylight.tres" id="9_daylight"]
+
+[node name="MovementTest" type="Node3D"]
+
+[node name="Floor" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+size = Vector3(64, 1, 96)
+material = ExtResource("2_floor")
+
+[node name="BoundaryNorth" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48.5)
+size = Vector3(66, 12, 1)
+material = ExtResource("3_boundary")
+
+[node name="BoundarySouth" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 48.5)
+size = Vector3(66, 12, 1)
+material = ExtResource("3_boundary")
+
+[node name="BoundaryWest" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.5, 0, 0)
+size = Vector3(1, 12, 96)
+material = ExtResource("3_boundary")
+
+[node name="BoundaryEast" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.5, 0, 0)
+size = Vector3(1, 12, 96)
+material = ExtResource("3_boundary")
+
+[node name="SlideZone" parent="." instance=ExtResource("4_slide_zone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 36)
+
+[node name="GapZone" parent="." instance=ExtResource("5_gap_zone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 36)
+
+[node name="RunZone" parent="." instance=ExtResource("6_run_zone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 40)
+
+[node name="JumpZone" parent="." instance=ExtResource("7_jump_zone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 36)
+
+[node name="WallRunZone" parent="." instance=ExtResource("8_wall_run_zone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 36)
+
+[node name="PlayerSpawn" type="Marker3D" parent="." groups=["player_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 44)
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.81915, -0.43939, 0.36869, 0, 0.64279, 0.76604, -0.57358, -0.62751, 0.52654, 0, 20, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("9_daylight")

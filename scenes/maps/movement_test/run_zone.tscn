@@ -1,0 +1,114 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/maps/greybox/greybox_block.tscn" id="1_greybox_block"]
+[ext_resource type="Material" path="res://assets/maps/greybox/platform.tres" id="2_platform"]
+
+[node name="RunZone" type="Node3D"]
+
+[node name="Post0" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 0)
+size = Vector3(0.3, 2, 0.3)
+material = ExtResource("2_platform")
+
+[node name="Distance0" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.5, 0)
+pixel_size = 0.008
+text = "0 m"
+font_size = 96
+outline_size = 24
+
+[node name="Post10" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -10)
+size = Vector3(0.3, 2, 0.3)
+material = ExtResource("2_platform")
+
+[node name="Distance10" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.5, -10)
+pixel_size = 0.008
+text = "10 m"
+font_size = 96
+outline_size = 24
+
+[node name="Post20" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -20)
+size = Vector3(0.3, 2, 0.3)
+material = ExtResource("2_platform")
+
+[node name="Distance20" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.5, -20)
+pixel_size = 0.008
+text = "20 m"
+font_size = 96
+outline_size = 24
+
+[node name="Post30" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -30)
+size = Vector3(0.3, 2, 0.3)
+material = ExtResource("2_platform")
+
+[node name="Distance30" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.5, -30)
+pixel_size = 0.008
+text = "30 m"
+font_size = 96
+outline_size = 24
+
+[node name="Post40" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -40)
+size = Vector3(0.3, 2, 0.3)
+material = ExtResource("2_platform")
+
+[node name="Distance40" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.5, -40)
+pixel_size = 0.008
+text = "40 m"
+font_size = 96
+outline_size = 24
+
+[node name="Post50" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -50)
+size = Vector3(0.3, 2, 0.3)
+material = ExtResource("2_platform")
+
+[node name="Distance50" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.5, -50)
+pixel_size = 0.008
+text = "50 m"
+font_size = 96
+outline_size = 24
+
+[node name="Post60" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -60)
+size = Vector3(0.3, 2, 0.3)
+material = ExtResource("2_platform")
+
+[node name="Distance60" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.5, -60)
+pixel_size = 0.008
+text = "60 m"
+font_size = 96
+outline_size = 24
+
+[node name="Post70" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -70)
+size = Vector3(0.3, 2, 0.3)
+material = ExtResource("2_platform")
+
+[node name="Distance70" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.5, -70)
+pixel_size = 0.008
+text = "70 m"
+font_size = 96
+outline_size = 24
+
+[node name="Post80" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -80)
+size = Vector3(0.3, 2, 0.3)
+material = ExtResource("2_platform")
+
+[node name="Distance80" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.5, -80)
+pixel_size = 0.008
+text = "80 m"
+font_size = 96
+outline_size = 24
