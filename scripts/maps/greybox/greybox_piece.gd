@@ -18,6 +18,8 @@ extends StaticBody3D
 		_refresh()
 
 @onready var _mesh_instance: MeshInstance3D = $Mesh
+# The subclasses use it in _apply_size().
+@warning_ignore("unused_private_class_variable")
 @onready var _collision: CollisionShape3D = $Collision
 
 

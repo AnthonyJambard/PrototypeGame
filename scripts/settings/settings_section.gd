@@ -3,6 +3,8 @@ class_name SettingsSection
 extends RefCounted
 ## One group of settings. A new value takes effect immediately, then [signal changed] is emitted.
 
+# The subclasses emit it.
+@warning_ignore("unused_signal")
 signal changed
 
 
