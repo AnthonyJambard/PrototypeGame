@@ -1,0 +1,56 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/maps/greybox/greybox_ramp.tscn" id="1_greybox_ramp"]
+[ext_resource type="Material" path="res://assets/maps/greybox/slide.tres" id="2_slide"]
+[ext_resource type="PackedScene" path="res://scenes/maps/greybox/greybox_block.tscn" id="3_greybox_block"]
+[ext_resource type="Material" path="res://assets/maps/greybox/platform.tres" id="4_platform"]
+[ext_resource type="Material" path="res://assets/maps/greybox/boundary.tres" id="5_boundary"]
+
+[node name="SlideZone" type="Node3D"]
+
+[node name="Title" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+pixel_size = 0.02
+text = "SLIDE"
+font_size = 96
+outline_size = 24
+
+[node name="RampUp" parent="." instance=ExtResource("1_greybox_ramp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+size = Vector3(8, 4, 16)
+material = ExtResource("2_slide")
+
+[node name="Platform" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19)
+size = Vector3(8, 4, 6)
+material = ExtResource("4_platform")
+
+[node name="RampDown" parent="." instance=ExtResource("1_greybox_ramp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -30)
+size = Vector3(8, 4, 16)
+material = ExtResource("2_slide")
+
+[node name="LowBar1" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -46)
+size = Vector3(8, 2.3, 1)
+material = ExtResource("2_slide")
+
+[node name="LowBar2" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -54)
+size = Vector3(8, 2.3, 1)
+material = ExtResource("2_slide")
+
+[node name="LowBar3" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -62)
+size = Vector3(8, 2.3, 1)
+material = ExtResource("2_slide")
+
+[node name="WallLeft" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0, -54)
+size = Vector3(0.5, 3.5, 20)
+material = ExtResource("5_boundary")
+
+[node name="WallRight" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 0, -54)
+size = Vector3(0.5, 3.5, 20)
+material = ExtResource("5_boundary")

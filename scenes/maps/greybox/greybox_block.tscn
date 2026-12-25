@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/greybox/greybox_block.gd" id="1_script"]
+[ext_resource type="Material" path="res://assets/maps/greybox/platform.tres" id="2_material"]
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+resource_local_to_scene = true
+
+[sub_resource type="BoxShape3D" id="Shape_1"]
+resource_local_to_scene = true
+
+[node name="GreyboxBlock" type="StaticBody3D"]
+script = ExtResource("1_script")
+material = ExtResource("2_material")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_1")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_1")

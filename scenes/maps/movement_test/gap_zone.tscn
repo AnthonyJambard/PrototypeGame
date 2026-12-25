@@ -1,0 +1,73 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/maps/greybox/greybox_ramp.tscn" id="1_greybox_ramp"]
+[ext_resource type="Material" path="res://assets/maps/greybox/jump.tres" id="2_jump"]
+[ext_resource type="PackedScene" path="res://scenes/maps/greybox/greybox_block.tscn" id="3_greybox_block"]
+[ext_resource type="Material" path="res://assets/maps/greybox/platform.tres" id="4_platform"]
+
+[node name="GapZone" type="Node3D"]
+
+[node name="Title" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+pixel_size = 0.02
+text = "GAP JUMPS"
+font_size = 96
+outline_size = 24
+
+[node name="Ramp" parent="." instance=ExtResource("1_greybox_ramp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+size = Vector3(5, 2, 8)
+material = ExtResource("2_jump")
+
+[node name="Platform1" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.5)
+size = Vector3(5, 2, 5)
+material = ExtResource("4_platform")
+
+[node name="Gap4" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -15)
+pixel_size = 0.012
+text = "4 m"
+font_size = 96
+outline_size = 24
+
+[node name="Platform2" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.5)
+size = Vector3(5, 2, 5)
+material = ExtResource("4_platform")
+
+[node name="Gap6" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -25)
+pixel_size = 0.012
+text = "6 m"
+font_size = 96
+outline_size = 24
+
+[node name="Platform3" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30.5)
+size = Vector3(5, 2, 5)
+material = ExtResource("4_platform")
+
+[node name="Gap8" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -37)
+pixel_size = 0.012
+text = "8 m"
+font_size = 96
+outline_size = 24
+
+[node name="Platform4" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -43.5)
+size = Vector3(5, 2, 5)
+material = ExtResource("4_platform")
+
+[node name="Gap10" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -51)
+pixel_size = 0.012
+text = "10 m"
+font_size = 96
+outline_size = 24
+
+[node name="Platform5" parent="." instance=ExtResource("3_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -58.5)
+size = Vector3(5, 2, 5)
+material = ExtResource("4_platform")

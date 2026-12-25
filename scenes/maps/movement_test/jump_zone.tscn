@@ -1,0 +1,73 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/maps/greybox/greybox_block.tscn" id="1_greybox_block"]
+[ext_resource type="Material" path="res://assets/maps/greybox/jump.tres" id="2_jump"]
+
+[node name="JumpZone" type="Node3D"]
+
+[node name="Title" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 0)
+pixel_size = 0.02
+text = "JUMP HEIGHTS"
+font_size = 96
+outline_size = 24
+
+[node name="Block1" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+size = Vector3(6, 1, 5)
+material = ExtResource("2_jump")
+
+[node name="Height1" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -6)
+pixel_size = 0.012
+text = "1 m"
+font_size = 96
+outline_size = 24
+
+[node name="Block2" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+size = Vector3(6, 2, 5)
+material = ExtResource("2_jump")
+
+[node name="Height2" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -18)
+pixel_size = 0.012
+text = "2 m"
+font_size = 96
+outline_size = 24
+
+[node name="Block3" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+size = Vector3(6, 3, 5)
+material = ExtResource("2_jump")
+
+[node name="Height3" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, -30)
+pixel_size = 0.012
+text = "3 m"
+font_size = 96
+outline_size = 24
+
+[node name="Block4" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
+size = Vector3(6, 4, 5)
+material = ExtResource("2_jump")
+
+[node name="Height4" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, -42)
+pixel_size = 0.012
+text = "4 m"
+font_size = 96
+outline_size = 24
+
+[node name="Block5" parent="." instance=ExtResource("1_greybox_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -54)
+size = Vector3(6, 5, 5)
+material = ExtResource("2_jump")
+
+[node name="Height5" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.8, -54)
+pixel_size = 0.012
+text = "5 m"
+font_size = 96
+outline_size = 24
