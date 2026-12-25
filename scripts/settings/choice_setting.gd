@@ -32,6 +32,11 @@ func select(new_value: StringName) -> void:
 	changed.emit()
 
 
+## False if this computer cannot use the setting. The menu then does not show it.
+func is_available() -> bool:
+	return true
+
+
 ## False for a choice that has no effect at this time, because of a different setting.
 func is_choice_available(_choice: StringName) -> bool:
 	return true

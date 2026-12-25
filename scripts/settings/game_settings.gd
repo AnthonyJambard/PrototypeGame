@@ -15,7 +15,7 @@ var _save_timer := Timer.new()
 
 func _ready() -> void:
 	keybinds = KeybindSettings.new()
-	video = VideoSettings.new(get_tree().root)
+	video = VideoSettings.new(get_tree().root, Upscaling)
 	audio = AudioSettings.new()
 	_sections = [keybinds, video, audio]
 

@@ -79,6 +79,26 @@ func test_anti_aliasing_uses_one_method() -> void:
 	assert(root.msaa_3d == Viewport.MSAA_DISABLED and not root.use_taa, "All methods must be off")
 
 
+func test_fsr_mode_and_taa() -> void:
+	var upscaling := FsrUpscaling.new("vulkan", "forward_plus")
+	var video := VideoSettings.new(get_viewport(), upscaling)
+	var fsr := video.get_setting("fsr")
+	var anti_aliasing := video.get_setting("anti_aliasing")
+	for mode: String in FsrUpscaling.Quality:
+		assert(fsr.choices.has(StringName(mode)), "The menu must have the mode %s" % mode)
+	assert(not anti_aliasing.is_choice_available(&"taa"), "TAA must be off while FSR is on")
+	fsr.select(&"OFF")
+	assert(upscaling.quality == FsrUpscaling.Quality.OFF, "The mode must reach the FSR module")
+	assert(anti_aliasing.is_choice_available(&"taa"), "TAA must be possible without FSR")
+	upscaling.free()
+
+
+func test_fsr_is_hidden_without_vulkan() -> void:
+	var upscaling := FsrUpscaling.new("opengl3", "gl_compatibility")
+	assert(not UpscalingSetting.new(upscaling).is_available(), "OpenGL must not show FSR")
+	upscaling.free()
+
+
 func _is_pressed_by(action: StringName, event: InputEvent) -> bool:
 	return InputMap.event_is_action(event, action)
 

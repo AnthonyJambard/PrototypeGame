@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]
 
+Upscaling="*res://scripts/video/fsr_upscaling.gd"
 GameSettings="*res://scripts/settings/game_settings.gd"
 
 [display]
