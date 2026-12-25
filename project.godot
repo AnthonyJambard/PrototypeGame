@@ -1,0 +1,20 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="PrototypeGame"
+config/description="A proof of concept and learning experience for Godot game design"
+run/main_scene="res://scenes/main/main.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
