@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings/option_row.gd" id="1_row"]
+
+[node name="OptionRow" type="HBoxContainer" node_paths=PackedStringArray("name_label", "options")]
+script = ExtResource("1_row")
+name_label = NodePath("NameLabel")
+options = NodePath("Options")
+
+[node name="NameLabel" type="Label" parent="."]
+size_flags_horizontal = 3
+text = "Setting"
+
+[node name="Options" type="OptionButton" parent="."]
+custom_minimum_size = Vector2(260, 0)

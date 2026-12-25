@@ -9,7 +9,9 @@ A proof of concept and learning experience for Godot game design
 | Shift (hold) | Sprint |
 | Space | Jump. Press again in the air for a double jump. |
 | Ctrl or C (hold) | Crouch. At sprint speed, slide. |
-| Escape, mouse click | Release and capture the mouse |
+| Escape | Open and close the menu. The match continues while the menu is open. |
+
+The keys in this table are the defaults. The menu can change all of them, except Escape.
 
 To run on a wall, jump beside it at speed and hold W. Press Space to jump off.
 The movement values are in `resources/player/pilot_movement.tres`.
@@ -32,6 +34,13 @@ Example: `godot --headless --path . -- --server --port=7777`
 - The server simulates the commands and sends the result. The client corrects a difference.
 - Other pilots are shown 8 ticks (62.5 ms) in the past, so that late packets do not cause jumps.
 - A new value that changes pilot movement must be in `PilotSnapshot` and `PilotCodec`.
+
+## Settings
+
+- The autoload `GameSettings` applies the settings and saves them in `user://settings.cfg`.
+- A new action in the input map gets a row on the keybinds page automatically.
+- A new bus in `default_bus_layout.tres` gets a volume slider automatically. Put sounds on `Music` or `Effects`.
+- For a new video option, write a `ChoiceSetting` and add it in `VideoSettings`.
 
 ## Development
 

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings/volume_row.gd" id="1_row"]
+
+[node name="VolumeRow" type="HBoxContainer" node_paths=PackedStringArray("name_label", "slider", "value_label")]
+custom_minimum_size = Vector2(0, 40)
+script = ExtResource("1_row")
+name_label = NodePath("NameLabel")
+slider = NodePath("Slider")
+value_label = NodePath("ValueLabel")
+
+[node name="NameLabel" type="Label" parent="."]
+size_flags_horizontal = 3
+text = "Bus"
+
+[node name="Slider" type="HSlider" parent="."]
+custom_minimum_size = Vector2(260, 0)
+size_flags_vertical = 4
+
+[node name="ValueLabel" type="Label" parent="."]
+custom_minimum_size = Vector2(56, 0)
+text = "100%"
+horizontal_alignment = 2

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://resources/ui/menu_theme.tres" id="1_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings/keybinds_page.tscn" id="2_keybinds"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings/video_page.tscn" id="3_video"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings/audio_page.tscn" id="4_audio"]
+
+[node name="SettingsPanel" type="TabContainer"]
+custom_minimum_size = Vector2(660, 460)
+theme = ExtResource("1_theme")
+current_tab = 0
+
+[node name="Keybinds" parent="." instance=ExtResource("2_keybinds")]
+
+[node name="Video" parent="." instance=ExtResource("3_video")]
+visible = false
+
+[node name="Audio" parent="." instance=ExtResource("4_audio")]
+visible = false

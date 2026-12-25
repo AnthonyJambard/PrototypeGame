@@ -1,6 +1,6 @@
 class_name Main
 extends Node3D
-## Connects the start menu, the network session and the pilots.
+## Connects the menus, the network session and the pilots.
 
 ## A dedicated server has no display that limits its frame rate. Two frames for each tick keep
 ## the ticks regular without the use of a full CPU core.
@@ -9,6 +9,7 @@ const DEDICATED_FRAMES_PER_TICK := 2
 @export var session: NetworkSession
 @export var spawner: PilotSpawner
 @export var menu: ConnectMenu
+@export var escape_menu: EscapeMenu
 
 var _is_dedicated := false
 
@@ -20,6 +21,7 @@ func _ready() -> void:
 	session.player_left.connect(spawner.remove_pilot)
 	menu.host_requested.connect(host)
 	menu.join_requested.connect(join)
+	escape_menu.quit_to_main_menu_requested.connect(leave)
 	_apply_options(LaunchOptions.parse(OS.get_cmdline_user_args()))
 
 
@@ -71,5 +73,6 @@ func _on_session_opened() -> void:
 
 
 func _on_session_closed(reason: String) -> void:
+	escape_menu.close()
 	spawner.remove_all()
 	menu.show_message(reason)

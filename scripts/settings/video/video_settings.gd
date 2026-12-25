@@ -1,0 +1,44 @@
+class_name VideoSettings
+extends SettingsSection
+## The video settings. The video page shows one row for each item in [member settings].
+
+var settings: Array[ChoiceSetting] = []
+
+
+func _init(viewport: Viewport) -> void:
+	add_setting(WindowModeSetting.new())
+	add_setting(VsyncSetting.new())
+	add_setting(FrameLimitSetting.new())
+	add_setting(AntiAliasingSetting.new(viewport))
+
+
+func add_setting(setting: ChoiceSetting) -> void:
+	settings.append(setting)
+	setting.changed.connect(changed.emit)
+
+
+func get_setting(id: String) -> ChoiceSetting:
+	for setting in settings:
+		if setting.id == id:
+			return setting
+	return null
+
+
+func get_id() -> String:
+	return "video"
+
+
+func load_from(config: ConfigFile) -> void:
+	for setting in settings:
+		setting.select(StringName(str(config.get_value(get_id(), setting.id, setting.value))))
+
+
+func save_to(config: ConfigFile) -> void:
+	for setting in settings:
+		if not setting.is_default():
+			config.set_value(get_id(), setting.id, String(setting.value))
+
+
+func reset_to_defaults() -> void:
+	for setting in settings:
+		setting.select(setting.default_value)

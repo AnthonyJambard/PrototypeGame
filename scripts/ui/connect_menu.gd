@@ -1,6 +1,6 @@
 class_name ConnectMenu
 extends Control
-## Start menu: host a game or join one. The address can include a port, for example 10.0.0.5:7777.
+## Main menu: host a game, join one, change the settings or quit. The address can include a port, for example 10.0.0.5:7777.
 
 signal host_requested
 signal join_requested(address: String, port: int)
@@ -9,12 +9,17 @@ signal join_requested(address: String, port: int)
 @onready var _host_button: Button = %HostButton
 @onready var _join_button: Button = %JoinButton
 @onready var _message: Label = %Message
+@onready var _settings_button: Button = %SettingsButton
+@onready var _settings_panel: Control = %SettingsPanel
+@onready var _quit_button: Button = %QuitButton
 
 
 func _ready() -> void:
 	_host_button.pressed.connect(host_requested.emit)
 	_join_button.pressed.connect(_request_join)
 	_address.text_submitted.connect(_request_join.unbind(1))
+	_settings_button.toggled.connect(_settings_panel.set_visible)
+	_quit_button.pressed.connect(get_tree().quit)
 	_host_button.grab_focus()
 
 
