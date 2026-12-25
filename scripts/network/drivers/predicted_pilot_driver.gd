@@ -83,4 +83,7 @@ func _reconcile(delta: float) -> void:
 		_history[i].snapshot = pilot.capture()
 	pilot.set_block_signals(false)
 	pilot.command = current_command
+	# The camera adds the offset to the new position. The engine must not also move the pilot there
+	# from the old position, or the camera jumps in the wrong direction for one tick.
+	pilot.reset_physics_interpolation()
 	pilot.corrected.emit(old_position - pilot.global_position)
