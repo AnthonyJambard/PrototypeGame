@@ -70,6 +70,31 @@ func test_damaged_values_are_ignored() -> void:
 	assert(GameSettings.audio.get_volume(&"Music") == 1.0, "The volume must stay at full")
 
 
+func test_value_that_the_renderer_does_not_have_stays_in_the_file() -> void:
+	var video := GameSettings.video
+	var file := ConfigFile.new()
+	file.set_value("video", "anti_aliasing", "other_renderer_only")
+	video.load_from(file)
+	assert(video.get_setting("anti_aliasing").value == &"off", "The game must use the default")
+	var saved := ConfigFile.new()
+	video.save_to(saved)
+	assert(saved.get_value("video", "anti_aliasing", "") == "other_renderer_only", "It must stay")
+	video.get_setting("anti_aliasing").select(&"off")
+	saved = ConfigFile.new()
+	video.save_to(saved)
+	assert(not saved.has_section_key("video", "anti_aliasing"), "The player's choice must replace it")
+
+
+func test_window_mode_follows_the_window() -> void:
+	var setting := GameSettings.video.get_setting("window_mode") as WindowModeSetting
+	setting.follow(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	assert(setting.value == &"borderless", "The setting must show the mode of the window")
+	setting.follow(DisplayServer.WINDOW_MODE_MINIMIZED)
+	assert(setting.value == &"borderless", "A minimized window must not change the setting")
+	setting.follow(DisplayServer.WINDOW_MODE_MAXIMIZED)
+	assert(setting.value == &"windowed", "A maximized window is a window")
+
+
 func test_anti_aliasing_uses_one_method() -> void:
 	var setting := GameSettings.video.get_setting("anti_aliasing")
 	var root := get_tree().root
